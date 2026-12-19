@@ -22,7 +22,7 @@ patch 基于官方 Telegram Desktop 的 **v7.5.3** tag（当前仓库基线：`v
 
 ```bash
 git clone https://github.com/telegramdesktop/tdesktop.git tdesktop
-git clone <this-repository-url> tdesktop-multi-account
+git clone https://github.com/k1024k/tdesktop-multi-account.git tdesktop-multi-account
 cd tdesktop
 git checkout v7.5.3
 git submodule update --init --recursive

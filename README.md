@@ -22,7 +22,7 @@ The patches are based on the official Telegram Desktop tag **v7.5.3** (current r
 
 ```bash
 git clone https://github.com/telegramdesktop/tdesktop.git tdesktop
-git clone <this-repository-url> tdesktop-multi-account
+git clone https://github.com/k1024k/tdesktop-multi-account.git tdesktop-multi-account
 cd tdesktop
 git checkout v7.5.3
 git submodule update --init --recursive
