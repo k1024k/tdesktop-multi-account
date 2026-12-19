@@ -1,0 +1,39 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 59477e251b..47bf97c378 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -40,7 +40,7 @@ get_filename_component(submodules_loc "Telegram" REALPATH)
+ get_filename_component(cmake_helpers_loc "cmake" REALPATH)
+ 
+ if (NOT DESKTOP_APP_USE_PACKAGED AND WIN32)
+-    set(Python3_EXECUTABLE ${CMAKE_CURRENT_SOURCE_DIR}/../ThirdParty/python/Scripts/python)
++    set(Python3_EXECUTABLE ${CMAKE_CURRENT_SOURCE_DIR}/ThirdParty/python/Scripts/python)
+ endif()
+ 
+ include(cmake/variables.cmake)
+diff --git a/Telegram/build/prepare/prepare.py b/Telegram/build/prepare/prepare.py
+index 7f6f77ed80..040680c5ef 100644
+--- a/Telegram/build/prepare/prepare.py
++++ b/Telegram/build/prepare/prepare.py
+@@ -48,7 +48,7 @@ if win and not 'COMSPEC' in os.environ:
+ if win and not win32 and not win64 and not winarm:
+     nativeToolsError()
+ 
+-os.chdir(scriptPath + '/../../../..')
++os.chdir(scriptPath + '/../../..')
+ 
+ pathSep = ';' if win else ':'
+ libsLoc = 'Libraries' if not win64 else (os.path.join('Libraries', 'win64'))
+diff --git a/Telegram/cmake/lib_widget_helper_rust.cmake b/Telegram/cmake/lib_widget_helper_rust.cmake
+index 321d9b1d4b..26b3ecadf9 100644
+--- a/Telegram/cmake/lib_widget_helper_rust.cmake
++++ b/Telegram/cmake/lib_widget_helper_rust.cmake
+@@ -18,7 +18,7 @@ endif()
+ 
+ # The toolchain prepare.py installs next to Libraries, else whatever cargo the system has.
+ if (WIN32)
+-    set(widget_helper_rust_toolchain_loc ${CMAKE_SOURCE_DIR}/../ThirdParty/rust)
++    set(widget_helper_rust_toolchain_loc ${CMAKE_SOURCE_DIR}/ThirdParty/rust)
+ else()
+     set(widget_helper_rust_toolchain_loc ${libs_loc}/../ThirdParty/rust)
+ endif()

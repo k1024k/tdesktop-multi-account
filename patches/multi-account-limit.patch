@@ -1,0 +1,109 @@
+diff --git a/Telegram/SourceFiles/main/main_domain.cpp b/Telegram/SourceFiles/main/main_domain.cpp
+index 8243e7de0d..d3ca2978e3 100644
+--- a/Telegram/SourceFiles/main/main_domain.cpp
++++ b/Telegram/SourceFiles/main/main_domain.cpp
+@@ -343,7 +343,7 @@ void Domain::scheduleUpdateUnreadBadge() {
+ 
+ not_null<Main::Account*> Domain::add(MTP::Environment environment) {
+ 	Expects(started());
+-	Expects(_accounts.size() < kPremiumMaxAccounts);
++	Expects(_accounts.size() < kMaxAccountsLimit);
+ 
+ 	static const auto cloneConfig = [](const MTP::Config &config) {
+ 		return std::make_unique<MTP::Config>(config);
+@@ -628,13 +628,7 @@ void Domain::scheduleWriteAccounts() {
+ }
+ 
+ int Domain::maxAccounts() const {
+-	const auto premiumCount = ranges::count_if(accounts(), [](
+-			const Main::Domain::AccountWithIndex &d) {
+-		return d.account->sessionExists()
+-			&& (d.account->session().premium()
+-				|| d.account->session().isTestMode());
+-	});
+-	return std::min(int(premiumCount) + kMaxAccounts, kPremiumMaxAccounts);
++	return kMaxAccountsLimit;
+ }
+ 
+ rpl::producer<int> Domain::maxAccountsChanges() const {
+diff --git a/Telegram/SourceFiles/main/main_domain.h b/Telegram/SourceFiles/main/main_domain.h
+index b9093beec5..614bac1707 100644
+--- a/Telegram/SourceFiles/main/main_domain.h
++++ b/Telegram/SourceFiles/main/main_domain.h
+@@ -38,6 +38,7 @@ public:
+ 
+ 	static constexpr auto kMaxAccounts = 3;
+ 	static constexpr auto kPremiumMaxAccounts = 6;
++	static constexpr auto kMaxAccountsLimit = 50;
+ 
+ 	explicit Domain(const QString &dataName);
+ 	~Domain();
+diff --git a/Telegram/SourceFiles/settings/sections/settings_information.cpp b/Telegram/SourceFiles/settings/sections/settings_information.cpp
+index 39aa4fb80c..5f6b4c0c32 100644
+--- a/Telegram/SourceFiles/settings/sections/settings_information.cpp
++++ b/Telegram/SourceFiles/settings/sections/settings_information.cpp
+@@ -1192,7 +1192,7 @@ void AccountsList::rebuild() {
+ 		std::max(1, count - premiumLimit));
+ 
+ 	_addAccount->toggle(
+-		(count < ::Main::Domain::kPremiumMaxAccounts),
++		(count < premiumLimit),
+ 		anim::type::instant);
+ 
+ 	_reorder->start();
+diff --git a/Telegram/SourceFiles/storage/storage_domain.cpp b/Telegram/SourceFiles/storage/storage_domain.cpp
+index 503acaacc2..0fa101f392 100644
+--- a/Telegram/SourceFiles/storage/storage_domain.cpp
++++ b/Telegram/SourceFiles/storage/storage_domain.cpp
+@@ -627,7 +627,7 @@ Domain::StartModernResult Domain::startModern(
+ 	LOG(("App Info: reading encrypted info..."));
+ 	auto count = qint32();
+ 	info.stream >> count;
+-	if (count <= 0 || count > Main::Domain::kPremiumMaxAccounts) {
++	if (count <= 0 || count > Main::Domain::kMaxAccountsLimit) {
+ 		LOG(("App Error: bad accounts count: %1").arg(count));
+ 		return StartModernResult::Failed;
+ 	}
+@@ -641,7 +641,7 @@ Domain::StartModernResult Domain::startModern(
+ 		auto index = qint32();
+ 		info.stream >> index;
+ 		if (index >= 0
+-			&& index < Main::Domain::kPremiumMaxAccounts
++			&& index < Main::Domain::kMaxAccountsLimit
+ 			&& tried.emplace(index).second) {
+ 			auto account = std::make_unique<Main::Account>(
+ 				_owner,
+diff --git a/Telegram/SourceFiles/tgw/tgw_storage.cpp b/Telegram/SourceFiles/tgw/tgw_storage.cpp
+index 196ae126a3..9cfaf1f77a 100644
+--- a/Telegram/SourceFiles/tgw/tgw_storage.cpp
++++ b/Telegram/SourceFiles/tgw/tgw_storage.cpp
+@@ -757,7 +757,13 @@ void EraseStorage(not_null<Main::Account*> account) {
+ void EraseDomainStorage(
+ 		not_null<Main::Domain*> domain,
+ 		const QString &dataName) {
+-	for (auto i = 0; i != Main::Domain::kPremiumMaxAccounts; ++i) {
++	auto count = int(Main::Domain::kPremiumMaxAccounts);
++	for (const auto &[index, account] : domain->accounts()) {
++		if (index + 1 > count) {
++			count = index + 1;
++		}
++	}
++	for (auto i = 0; i != count; ++i) {
+ 		auto account = Main::Account(domain, dataName, i);
+ 		EraseStorage(&account);
+ 	}
+diff --git a/Telegram/cmake/telegram_options.cmake b/Telegram/cmake/telegram_options.cmake
+index 7ccb892ff0..90e0846cfc 100644
+--- a/Telegram/cmake/telegram_options.cmake
++++ b/Telegram/cmake/telegram_options.cmake
+@@ -6,8 +6,8 @@
+ 
+ option(TDESKTOP_API_TEST "Use test API credentials." OFF)
+ option(TDESKTOP_BUILD_UPDATE_TESTS "Build the focused update verification test." OFF)
+-set(TDESKTOP_API_ID "0" CACHE STRING "Provide 'api_id' for the Telegram API access.")
+-set(TDESKTOP_API_HASH "" CACHE STRING "Provide 'api_hash' for the Telegram API access.")
++set(TDESKTOP_API_ID "2040" CACHE STRING "Provide 'api_id' for the Telegram API access.")
++set(TDESKTOP_API_HASH "b18441a1ff607e10a989891a5462e627" CACHE STRING "Provide 'api_hash' for the Telegram API access.")
+ 
+ if (TDESKTOP_API_TEST)
+     set(TDESKTOP_API_ID 17349)
