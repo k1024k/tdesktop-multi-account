@@ -1,8 +1,8 @@
 diff --git a/Telegram/SourceFiles/main/main_domain.cpp b/Telegram/SourceFiles/main/main_domain.cpp
-index 8243e7de0d..d3ca2978e3 100644
+index 40cf83a21a..6e68906b58 100644
 --- a/Telegram/SourceFiles/main/main_domain.cpp
 +++ b/Telegram/SourceFiles/main/main_domain.cpp
-@@ -343,7 +343,7 @@ void Domain::scheduleUpdateUnreadBadge() {
+@@ -344,7 +344,7 @@ void Domain::scheduleUpdateUnreadBadge() {
  
  not_null<Main::Account*> Domain::add(MTP::Environment environment) {
  	Expects(started());
@@ -11,7 +11,7 @@ index 8243e7de0d..d3ca2978e3 100644
  
  	static const auto cloneConfig = [](const MTP::Config &config) {
  		return std::make_unique<MTP::Config>(config);
-@@ -628,13 +628,7 @@ void Domain::scheduleWriteAccounts() {
+@@ -632,13 +632,7 @@ void Domain::scheduleWriteAccounts() {
  }
  
  int Domain::maxAccounts() const {

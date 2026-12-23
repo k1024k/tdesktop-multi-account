@@ -18,13 +18,13 @@ The portable folder keeps `tdata/`, logs and caches next to `Telegram.exe`, so n
 
 ## Patch
 
-The patches are based on the official Telegram Desktop tag **v7.5.3** (current repository baseline: `v7.5.3-1-gdfb6feeb3d`).
+The patches are based on the official Telegram Desktop tag **v7.5.4** (current repository baseline: `v7.5.4`).
 
 ```bash
 git clone https://github.com/telegramdesktop/tdesktop.git tdesktop
 git clone https://github.com/k1024k/tdesktop-multi-account.git tdesktop-multi-account
 cd tdesktop
-git checkout v7.5.3
+git checkout v7.5.4
 git submodule update --init --recursive
 
 git apply ../tdesktop-multi-account/patches/multi-account-limit.patch
@@ -39,6 +39,16 @@ Patch contents:
 - `patches/multi-account-limit.patch`: removes the 3/6 account limit (cap set to 50) and sets the default API ID/HASH in `Telegram/cmake/telegram_options.cmake`.
 - `patches/local-deps-path.patch`: optional, updates root CMake/prepare script paths for repository-local dependencies.
 - `patches/cmake-local-deps-path.patch`: optional, the matching path changes for the `cmake` submodule; apply it inside the `cmake/` directory.
+
+## Automated releases (GitHub Actions)
+
+The repository includes `.github/workflows/release.yml`, which builds and publishes the Windows x64 portable release on GitHub-hosted runners:
+
+- `workflow_dispatch`: build a specific official tag (empty input uses the latest upstream tag) and upload or replace the Release asset.
+- `push` of a `v*` tag: build that tag and publish its Release.
+- Daily schedule: check the latest official Telegram Desktop tag and build it if this repository has no Release for it yet.
+
+The workflow checks out the official source at the target tag, applies `patches/multi-account-limit.patch`, prepares the Windows dependencies with Actions cache, builds the Release configuration without LTO, packages the portable layout described below, and uploads `tdesktop-multi-account-win64-<tag>.zip` to GitHub Releases. The optional local dependency path patches are not applied in CI because the workflow uses the upstream sibling `Libraries/` and `ThirdParty/` layout. The first run builds dependencies from source and can take several hours; later runs reuse the dependency cache.
 
 ## Differences from the official client
 
@@ -91,9 +101,9 @@ At runtime the working directory is the directory containing `Telegram.exe`, so 
 
 This project mirrors the official Telegram Desktop release version:
 
-- Patch repository tags and GitHub Releases use the same tag as the official baseline, for example `v7.5.3`.
-- Release assets follow `tdesktop-multi-account-win64-v7.5.3.zip`.
-- When the patch is updated for a new official release, update the baseline tag in this README, regenerate the patches against that tag, and publish a release with the same tag.
+- Patch repository tags and GitHub Releases use the same tag as the official baseline, for example `v7.5.4`.
+- Release assets follow `tdesktop-multi-account-win64-v7.5.4.zip`.
+- When the patch is updated for a new official release, update the baseline tag in this README, regenerate the patches against that tag, and publish a release with the same tag. Pushing the tag or running the Release workflow builds and publishes the portable zip automatically.
 
 ## Update policy
 

@@ -18,13 +18,13 @@
 
 ## Patch
 
-patch 基于官方 Telegram Desktop 的 **v7.5.3** tag（当前仓库基线：`v7.5.3-1-gdfb6feeb3d`）。
+patch 基于官方 Telegram Desktop 的 **v7.5.4** tag（当前仓库基线：`v7.5.4`）。
 
 ```bash
 git clone https://github.com/telegramdesktop/tdesktop.git tdesktop
 git clone https://github.com/k1024k/tdesktop-multi-account.git tdesktop-multi-account
 cd tdesktop
-git checkout v7.5.3
+git checkout v7.5.4
 git submodule update --init --recursive
 
 git apply ../tdesktop-multi-account/patches/multi-account-limit.patch
@@ -39,6 +39,16 @@ patch 文件说明：
 - `patches/multi-account-limit.patch`：移除 3/6 个账号限制（总上限改为 50），并设置 `Telegram/cmake/telegram_options.cmake` 中的默认 API ID/HASH
 - `patches/local-deps-path.patch`：可选，把根仓库的 CMake/准备脚本依赖路径改为仓库内路径
 - `patches/cmake-local-deps-path.patch`：可选，`cmake` 子模块里对应的依赖路径调整，需要在 `cmake/` 目录内应用
+
+## GitHub Actions 自动发布
+
+仓库包含 `.github/workflows/release.yml`，在 GitHub 托管的 Windows runner 上自动编译并发布 Windows x64 便携版：
+
+- `workflow_dispatch`：手动构建指定官方 tag（留空则使用上游最新 tag），并上传或替换 Release 资产
+- 推送 `v*` tag：自动构建该 tag 并发布 Release
+- 每日定时检查：获取官方最新 Telegram Desktop tag，如果本仓库还没有对应 Release，则自动构建发布
+
+工作流会检出目标 tag 的官方源码，应用 `patches/multi-account-limit.patch`，借助 Actions 缓存准备 Windows 构建依赖，以关闭 LTO 的 Release 配置编译，按下文便携版目录结构打包，并上传 `tdesktop-multi-account-win64-<tag>.zip` 到 GitHub Releases。CI 使用上游的 `Libraries/`、`ThirdParty/` 同级目录布局，因此不会应用可选的 local-deps-path patch。首次运行需要从源码编译全部依赖，可能耗时数小时；后续运行会复用依赖缓存。
 
 ## 与官方客户端的差异
 
@@ -91,9 +101,9 @@ Telegram/
 
 本项目版本号跟随官方 Telegram Desktop 的发布版本：
 
-- patch 仓库的 tag 和 GitHub Releases 直接使用对应的官方基线 tag，例如 `v7.5.3`
-- Release 资产命名为 `tdesktop-multi-account-win64-v7.5.3.zip`
-- 升级到新的官方版本时，更新 README 里的基线 tag、基于新 tag 重新生成 patch，并用相同 tag 发布 Release
+- patch 仓库的 tag 和 GitHub Releases 直接使用对应的官方基线 tag，例如 `v7.5.4`
+- Release 资产命名为 `tdesktop-multi-account-win64-v7.5.4.zip`
+- 升级到新的官方版本时，更新 README 里的基线 tag、基于新 tag 重新生成 patch，并用相同 tag 发布 Release；推送该 tag 或运行 Release 工作流即可自动编译并发布便携包
 
 ## 更新策略
 

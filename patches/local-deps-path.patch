@@ -12,7 +12,7 @@ index 59477e251b..47bf97c378 100644
  
  include(cmake/variables.cmake)
 diff --git a/Telegram/build/prepare/prepare.py b/Telegram/build/prepare/prepare.py
-index 7f6f77ed80..040680c5ef 100644
+index cf23346a1b..87de0082c5 100644
 --- a/Telegram/build/prepare/prepare.py
 +++ b/Telegram/build/prepare/prepare.py
 @@ -48,7 +48,7 @@ if win and not 'COMSPEC' in os.environ:
@@ -25,10 +25,10 @@ index 7f6f77ed80..040680c5ef 100644
  pathSep = ';' if win else ':'
  libsLoc = 'Libraries' if not win64 else (os.path.join('Libraries', 'win64'))
 diff --git a/Telegram/cmake/lib_widget_helper_rust.cmake b/Telegram/cmake/lib_widget_helper_rust.cmake
-index 321d9b1d4b..26b3ecadf9 100644
+index f2245fa20c..81fb5b9203 100644
 --- a/Telegram/cmake/lib_widget_helper_rust.cmake
 +++ b/Telegram/cmake/lib_widget_helper_rust.cmake
-@@ -18,7 +18,7 @@ endif()
+@@ -21,7 +21,7 @@ endif()
  
  # The toolchain prepare.py installs next to Libraries, else whatever cargo the system has.
  if (WIN32)
