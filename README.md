@@ -18,13 +18,13 @@ The portable folder keeps `tdata/`, logs and caches next to `Telegram.exe`, so n
 
 ## Patch
 
-The patches are based on the official Telegram Desktop tag **v7.5.4** (current repository baseline: `v7.5.4`).
+The patches are based on the official Telegram Desktop tag **v7.6.0** (current repository baseline: `v7.6.0`).
 
 ```bash
 git clone https://github.com/telegramdesktop/tdesktop.git tdesktop
 git clone https://github.com/k1024k/tdesktop-multi-account.git tdesktop-multi-account
 cd tdesktop
-git checkout v7.5.4
+git checkout v7.6.0
 git submodule update --init --recursive
 
 git apply ../tdesktop-multi-account/patches/multi-account-limit.patch
@@ -101,8 +101,8 @@ At runtime the working directory is the directory containing `Telegram.exe`, so 
 
 This project mirrors the official Telegram Desktop release version:
 
-- Patch repository tags and GitHub Releases use the same tag as the official baseline, for example `v7.5.4`.
-- Release assets follow `tdesktop-multi-account-win64-v7.5.4.zip`.
+- Patch repository tags and GitHub Releases use the same tag as the official baseline, for example `v7.6.0`.
+- Release assets follow `tdesktop-multi-account-win64-v7.6.0.zip`.
 - When the patch is updated for a new official release, update the baseline tag in this README, regenerate the patches against that tag, and publish a release with the same tag. Pushing the tag or running the Release workflow builds and publishes the portable zip automatically.
 
 ## Update policy

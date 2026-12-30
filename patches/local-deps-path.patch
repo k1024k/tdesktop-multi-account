@@ -12,7 +12,7 @@ index 59477e251b..47bf97c378 100644
  
  include(cmake/variables.cmake)
 diff --git a/Telegram/build/prepare/prepare.py b/Telegram/build/prepare/prepare.py
-index cf23346a1b..87de0082c5 100644
+index 12e22cde66..9c94b08510 100644
 --- a/Telegram/build/prepare/prepare.py
 +++ b/Telegram/build/prepare/prepare.py
 @@ -48,7 +48,7 @@ if win and not 'COMSPEC' in os.environ:

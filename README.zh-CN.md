@@ -18,13 +18,13 @@
 
 ## Patch
 
-patch 基于官方 Telegram Desktop 的 **v7.5.4** tag（当前仓库基线：`v7.5.4`）。
+patch 基于官方 Telegram Desktop 的 **v7.6.0** tag（当前仓库基线：`v7.6.0`）。
 
 ```bash
 git clone https://github.com/telegramdesktop/tdesktop.git tdesktop
 git clone https://github.com/k1024k/tdesktop-multi-account.git tdesktop-multi-account
 cd tdesktop
-git checkout v7.5.4
+git checkout v7.6.0
 git submodule update --init --recursive
 
 git apply ../tdesktop-multi-account/patches/multi-account-limit.patch
@@ -101,8 +101,8 @@ Telegram/
 
 本项目版本号跟随官方 Telegram Desktop 的发布版本：
 
-- patch 仓库的 tag 和 GitHub Releases 直接使用对应的官方基线 tag，例如 `v7.5.4`
-- Release 资产命名为 `tdesktop-multi-account-win64-v7.5.4.zip`
+- patch 仓库的 tag 和 GitHub Releases 直接使用对应的官方基线 tag，例如 `v7.6.0`
+- Release 资产命名为 `tdesktop-multi-account-win64-v7.6.0.zip`
 - 升级到新的官方版本时，更新 README 里的基线 tag、基于新 tag 重新生成 patch，并用相同 tag 发布 Release；推送该 tag 或运行 Release 工作流即可自动编译并发布便携包
 
 ## 更新策略

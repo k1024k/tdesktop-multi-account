@@ -69,6 +69,7 @@ jobs:
     timeout-minutes: 350
     env:
       PREPARE_PATH: Telegram/build/prepare/prepare.py
+      SKIP_DUMPSYMS: "1"
     defaults:
       run:
         shell: cmd
@@ -109,8 +110,11 @@ jobs:
           SDK="$(grep "SDK version" "$DOCPATH" | sed -r 's/.*\*\*(.*)\*\* SDK version.*/\1/')"
           echo "SDK=$SDK" >> "$GITHUB_ENV"
           KEY_FILE="$RUNNER_TEMP/cache_key.txt"
-          sha256sum "$TBUILD/tdesktop/$PREPARE_PATH" | awk '{ print $1 }' > "$KEY_FILE"
-          echo "$SDK" >> "$KEY_FILE"
+          {
+            sha256sum "$TBUILD/tdesktop/$PREPARE_PATH" | awk '{ print $1 }'
+            sha256sum "$TBUILD/tdesktop/Telegram/build/qt_version.py" | awk '{ print $1 }'
+            echo "$SDK"
+          } > "$KEY_FILE"
           echo "CACHE_KEY=$(sha256sum "$KEY_FILE" | awk '{ print $1 }')" >> "$GITHUB_ENV"
 
       - name: Native Tools Command Prompt
@@ -166,6 +170,7 @@ jobs:
     timeout-minutes: 350
     env:
       PREPARE_PATH: Telegram/build/prepare/prepare.py
+      SKIP_DUMPSYMS: "1"
     defaults:
       run:
         shell: cmd
@@ -209,8 +214,11 @@ jobs:
           SDK="$(grep "SDK version" "$DOCPATH" | sed -r 's/.*\*\*(.*)\*\* SDK version.*/\1/')"
           echo "SDK=$SDK" >> "$GITHUB_ENV"
           KEY_FILE="$RUNNER_TEMP/cache_key.txt"
-          sha256sum "$TBUILD/tdesktop/$PREPARE_PATH" | awk '{ print $1 }' > "$KEY_FILE"
-          echo "$SDK" >> "$KEY_FILE"
+          {
+            sha256sum "$TBUILD/tdesktop/$PREPARE_PATH" | awk '{ print $1 }'
+            sha256sum "$TBUILD/tdesktop/Telegram/build/qt_version.py" | awk '{ print $1 }'
+            echo "$SDK"
+          } > "$KEY_FILE"
           echo "CACHE_KEY=$(sha256sum "$KEY_FILE" | awk '{ print $1 }')" >> "$GITHUB_ENV"
 
       - name: Native Tools Command Prompt

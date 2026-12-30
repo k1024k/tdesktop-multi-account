@@ -1,5 +1,5 @@
 diff --git a/Telegram/SourceFiles/main/main_domain.cpp b/Telegram/SourceFiles/main/main_domain.cpp
-index 40cf83a21a..6e68906b58 100644
+index 25a61dff23..8f533f9f2f 100644
 --- a/Telegram/SourceFiles/main/main_domain.cpp
 +++ b/Telegram/SourceFiles/main/main_domain.cpp
 @@ -344,7 +344,7 @@ void Domain::scheduleUpdateUnreadBadge() {
@@ -11,7 +11,7 @@ index 40cf83a21a..6e68906b58 100644
  
  	static const auto cloneConfig = [](const MTP::Config &config) {
  		return std::make_unique<MTP::Config>(config);
-@@ -632,13 +632,7 @@ void Domain::scheduleWriteAccounts() {
+@@ -634,13 +634,7 @@ void Domain::scheduleWriteAccounts() {
  }
  
  int Domain::maxAccounts() const {
@@ -39,10 +39,10 @@ index b9093beec5..614bac1707 100644
  	explicit Domain(const QString &dataName);
  	~Domain();
 diff --git a/Telegram/SourceFiles/settings/sections/settings_information.cpp b/Telegram/SourceFiles/settings/sections/settings_information.cpp
-index 39aa4fb80c..5f6b4c0c32 100644
+index 8495fa1fca..10f2cc95ce 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_information.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_information.cpp
-@@ -1192,7 +1192,7 @@ void AccountsList::rebuild() {
+@@ -1195,7 +1195,7 @@ void AccountsList::rebuild() {
  		std::max(1, count - premiumLimit));
  
  	_addAccount->toggle(
@@ -93,7 +93,7 @@ index 196ae126a3..9cfaf1f77a 100644
  		EraseStorage(&account);
  	}
 diff --git a/Telegram/cmake/telegram_options.cmake b/Telegram/cmake/telegram_options.cmake
-index 7ccb892ff0..90e0846cfc 100644
+index 5b8504a46d..c6d637df68 100644
 --- a/Telegram/cmake/telegram_options.cmake
 +++ b/Telegram/cmake/telegram_options.cmake
 @@ -6,8 +6,8 @@
